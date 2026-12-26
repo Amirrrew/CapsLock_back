@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
-from portfolio_module.models import Project, Tech, ProjectCategory, ProjectImages, SkillsCategory, Skills, Courses
+from portfolio_module.models import Project, Tech, ProjectCategory, ProjectImages, SkillsCategory, Skills, Courses, \
+    ProjectCapability
 
 
 class TechSerializer(serializers.ModelSerializer):
@@ -39,6 +40,10 @@ class CourseSerializer(serializers.ModelSerializer):
         model = Courses
         fields = '__all__'
 
+class ProjectCapabilitiesSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ProjectCapability
+        fields = '__all__'
 
 class ProjectSerializer(serializers.ModelSerializer):
     techs = TechSerializer(many=True, read_only=True)

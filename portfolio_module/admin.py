@@ -1,6 +1,7 @@
 from django.contrib import admin
 
-from portfolio_module.models import Project, ProjectImages, Tech, SkillsCategory, Skills, ProjectCategory, Courses
+from portfolio_module.models import Project, ProjectImages, Tech, SkillsCategory, Skills, ProjectCategory, Courses, \
+    ProjectCapability
 
 
 class ProjectImageAdmin(admin.TabularInline):
@@ -22,9 +23,13 @@ class SkillCategoryAdmin(admin.ModelAdmin):
     list_filter = ['title']
     inlines = [SkillAdmin]
 
+class ProjectCapabilitiesAdmin(admin.ModelAdmin):
+    list_display = ['title' ,]
+
 
 admin.site.register(ProjectCategory)
 admin.site.register(Project ,ProjectAdmin)
 admin.site.register(Tech)
 admin.site.register(SkillsCategory ,SkillCategoryAdmin)
 admin.site.register(Courses)
+admin.site.register(ProjectCapability, ProjectCapabilitiesAdmin)
